@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Moaaz Sameh | Interactive Portfolio & Resume</title>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Tajawal:wght@300;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #030712;
+            --card-bg: rgba(15, 23, 42, 0.65);
+            --card-border: rgba(56, 189, 248, 0.25);
+            --primary-neon: #38bdf8;
+            --secondary-neon: #818cf8;
+            --accent-cyan: #06b6d4;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Canvas Background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Sci-Fi Header */
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding-top: 2rem;
+        }
+
+        .cyber-glitch {
+            font-family: 'Orbitron', 'Tajawal', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            position: relative;
+            color: var(--text-main);
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+            letter-spacing: 2px;
+        }
+
+        .cyber-tagline {
+            color: var(--primary-neon);
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Glassmorphism Cards with 3D Effect */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 
+                        inset 0 0 15px rgba(56, 189, 248, 0.05);
+            transition: transform 0.1s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .glass-card:hover {
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.3),
+                        inset 0 0 20px rgba(56, 189, 248, 0.1);
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-family: 'Orbitron', 'Tajawal', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary-neon);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-neon), var(--secondary-neon));
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .btn-cyber {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--primary-neon);
+            border-radius: 8px;
+            color: var(--primary-neon);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .btn-cyber:hover {
+            background: var(--primary-neon);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--primary-neon);
+        }
+
+        /* Timeline / Experience */
+        .timeline {
+            position: relative;
+            padding-right: 1.5rem;
+            border-right: 2px solid var(--card-border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-right: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -2.05rem;
+            top: 0.3rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--primary-neon);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Skills Bars */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--primary-neon));
+            border-radius: 4px;
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.1, 0.5, 0.5, 1);
+            box-shadow: 0 0 10px var(--primary-neon);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0 1rem;
+            border-top: 1px solid rgba(56, 189, 248, 0.1);
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cyber-glitch { font-size: 2.2rem; }
+            .container { padding: 1rem; }
+            .glass-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Animated Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 class="cyber-glitch">DR. MOAAZ SAMEH</h1>
+            <p class="cyber-tagline">Dental Student & Full-Stack Web Developer / Architect</p>
+        </header>
+
+        <!-- About Section -->
+        <div class="glass-card" data-tilt>
+            <h2 class="section-title"><i class="fa-solid fa-user-astronaut"></i> نبذة عني</h2>
+            <p style="line-height: 1.8; color: var(--text-muted); font-size: 1.05rem;">
+                أنا **معاذ سامح**، طالب بكلية طب الأسنان بـ **جامعة الريادة للعلوم والتكنولوجيا (RST)** ومطور برمجيات. تمتلك مسيرتي في عالم البرمجة جذوراً عميقة بدأت قبل الالتحاق بالجامعة؛ حيث قمت بتطوير، بناء، وبيع العديد من المواقع الإلكترونية والمشاريع البرمجية العملاقة لعملاء وجهات مختلفة. أجمع اليوم بين الدقة الطبية العالية والخبرة البرمجية المتقدمة لابتكار أدوات ومنصات رقمية ذكية تخدم المجلات الطبية والتعليمية.
+            </p>
+        </div>
+
+        <!-- Featured Projects -->
+        <div class="glass-card" data-tilt>
+            <h2 class="section-title"><i class="fa-solid fa-code-branch"></i> أبرز المشاريع والأنظمة</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <h3 class="project-title">Moza Prep Dental Quiz</h3>
+                    <p class="project-desc">منصة كويزات واختبارات تفاعلية ذكية مخصصة لطلاب طب الأسنان للمراجعة والتحضير الأكاديمي بأعلى كفاءة.</p>
+                    <a href="https://dr-moza.github.io/Moza-Prep-Dental-Quiz" class="btn-cyber" target="_blank">
+                        <span>زيارة المنصة</span> <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <h3 class="project-title">Commercial Web Platforms</h3>
+                    <p class="project-desc">مجموعة من المواقع والأنظمة المعقدة والعملاقة التي تم تطويرها وتسليمها لعملاء تجاريين قبل المرحلة الجامعية.</p>
+                    <a href="#" class="btn-cyber">
+                        <span>مشاريع مباعة</span> <i class="fa-solid fa-check-double"></i>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <h3 class="project-title">The Dental Vault Platform</h3>
+                    <p class="project-desc">مشروع منصة تعليمية وأدوات مساعدة لتسهيل دراسة المحتوى الطبي المعقد لطلاب الأسنان.</p>
+                    <a href="#" class="btn-cyber">
+                        <span>قيد التطوير</span> <i class="fa-solid fa-code"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="glass-card" data-tilt>
+            <h2 class="section-title"><i class="fa-solid fa-microchip"></i> المهارات والتقنيات</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>Dental Surgery & Medical Science</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-progress" data-progress="85%"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>Full-Stack Web Development</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-progress" data-progress="95%"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>System Architecture & Databases</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-progress" data-progress="90%"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>UI/UX & Interactive Design</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-progress" data-progress="88%"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience / Education Timeline -->
+        <div class="glass-card" data-tilt>
+            <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> المسار الأكاديمي والمهني</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">الحاضر - Present</div>
+                    <h3 style="color: #fff; margin-bottom: 0.3rem;">طالب طب أسنان | جامعة الريادة للعلوم والتكنولوجيا (RST)</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">دراسة علوم طب وجراحة الفم والأسنان، بالتوازي مع تطوير المشاريع والمنصات الطبية البرمجية.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">ما قبل الجامعة - Pre-University</div>
+                    <h3 style="color: #fff; margin-bottom: 0.3rem;">مطور برمجيات حرة ومواقع عملاقة (Freelance Web Architect)</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">تطوير، بناء، وبيع العديد من المواقع والأنظمة البرمجية المتكاملة لعملاء مختلفين وبناء خبرة عملانية قوية.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p style="color: var(--text-muted); font-size: 0.9rem; font-family: 'Orbitron', sans-serif;">
+                &copy; 2026 DR. MOAAZ SAMEH. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // 1. Canvas Particles Background Effect
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const particles = [];
+        const particleCount = 70;
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2 + 1,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                alpha: Math.random() * 0.5 + 0.2
+            });
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Canvas Grid lines
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.03)';
+            ctx.lineWidth = 1;
+            const gridSize = 40;
+            for (let x = 0; x < canvas.width; x += gridSize) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+            }
+            for (let y = 0; y < canvas.height; y += gridSize) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+            }
+
+            // Draw & Connect Particles
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(56, 189, 248, ${p.alpha})`;
+                ctx.fill();
+
+                // Connect nearby particles
+                for (let j = index + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(56, 189, 248, ${0.15 * (1 - dist / 120)})`;
+                        ctx.stroke();
+                    }
+                }
+            });
+
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+
+        // 2. 3D Tilt Effect on Hover
+        const cards = document.querySelectorAll('.glass-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                card.style.transform = `rotateY(${x / 30}deg) rotateX(${-y / 30}deg) translateY(-5px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateY(0deg) rotateX(0deg) translateY(0)';
+            });
+        });
+
+        // 3. Skill Progress Bar Animation on Load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.skill-progress').forEach(bar => {
+                bar.style.width = bar.getAttribute('data-progress');
+            });
+        });
+    </script>
+</body>
+</html>
